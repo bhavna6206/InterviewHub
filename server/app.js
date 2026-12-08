@@ -1,0 +1,41 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
+
+import healthRoutes from "./routes/health.routes.js";
+import { errorHandler } from "./middleware/errorMiddleware.js";
+
+const app = express();
+
+app.use(helmet());
+
+app.use(
+  cors({
+    origin: "*",
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+
+app.use(cookieParser());
+
+app.use(morgan("dev"));
+
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "InterviewHub API is running 🚀",
+  });
+});
+
+
+app.use("/api/health", healthRoutes);
+
+
+app.use(errorHandler);
+
+
+export default app;
