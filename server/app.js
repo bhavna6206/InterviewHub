@@ -8,6 +8,7 @@ import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
 import resumeRoutes from "./routes/resume.routes.js";
+import questionRoutes from "./routes/question.routes.js";
 
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -63,6 +64,11 @@ app.use(
 app.use(
   "/api/profile/resume",
   resumeRoutes
+);
+
+app.use(
+  "/api/questions",
+  questionRoutes
 );
 
 
