@@ -5,9 +5,13 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 
 import healthRoutes from "./routes/health.routes.js";
+import authRoutes from "./routes/auth.routes.js";
+
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
+
 const app = express();
+
 
 app.use(helmet());
 
@@ -18,6 +22,7 @@ app.use(
   })
 );
 
+
 app.use(express.json());
 
 app.use(cookieParser());
@@ -25,14 +30,26 @@ app.use(cookieParser());
 app.use(morgan("dev"));
 
 
+
 app.get("/", (req, res) => {
+
   res.json({
     message: "InterviewHub API is running 🚀",
   });
+
 });
 
 
-app.use("/api/health", healthRoutes);
+app.use(
+  "/api/health",
+  healthRoutes
+);
+
+
+app.use(
+  "/api/auth",
+  authRoutes
+);
 
 
 app.use(errorHandler);
