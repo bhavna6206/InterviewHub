@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import profileRoutes from "./routes/profile.routes.js";
 
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -49,6 +50,12 @@ app.use(
 app.use(
   "/api/auth",
   authRoutes
+);
+
+
+app.use(
+  "/api/profile",
+  profileRoutes
 );
 
 
