@@ -10,6 +10,7 @@ import profileRoutes from "./routes/profile.routes.js";
 import resumeRoutes from "./routes/resume.routes.js";
 import questionRoutes from "./routes/question.routes.js";
 import interviewSessionRoutes from "./routes/interviewSession.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -75,6 +76,11 @@ app.use(
 app.use(
   "/api/interviews",
   interviewSessionRoutes
+);
+
+app.use(
+  "/api/dashboard",
+  dashboardRoutes
 );
 
 
