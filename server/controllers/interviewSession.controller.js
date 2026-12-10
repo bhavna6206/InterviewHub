@@ -1,5 +1,9 @@
 import InterviewSession from "../models/interviewSession.model.js";
 import Question from "../models/question.model.js";
+import AIFeedback from "../models/aiFeedback.model.js";
+import {
+  generateAIInterviewFeedback,
+} from "../services/ai.service.js";
 
 
 // Start Interview
@@ -130,6 +134,32 @@ export const submitInterview = async (req, res) => {
 
     await session.save();
 
+    const aiResult =
+        await generateAIInterviewFeedback(
+            session.questions
+        );
+
+
+        const feedback =
+        await AIFeedback.create({
+
+            user: req.user._id,
+
+            interviewSession: session._id,
+
+            overallScore:
+            aiResult.overallScore,
+
+            strengths:
+            aiResult.strengths,
+
+            weaknesses:
+            aiResult.weaknesses,
+
+            suggestions:
+            aiResult.suggestions,
+
+        });
 
     return res.status(200).json({
       success: true,
@@ -137,6 +167,7 @@ export const submitInterview = async (req, res) => {
       score,
       totalQuestions: session.totalQuestions,
       session,
+      feedback,
     });
 
 

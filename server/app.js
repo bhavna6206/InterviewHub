@@ -11,6 +11,7 @@ import resumeRoutes from "./routes/resume.routes.js";
 import questionRoutes from "./routes/question.routes.js";
 import interviewSessionRoutes from "./routes/interviewSession.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
+import aiFeedbackRoutes from "./routes/aiFeedback.routes.js";
 
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -81,6 +82,11 @@ app.use(
 app.use(
   "/api/dashboard",
   dashboardRoutes
+);
+
+app.use(
+  "/api/feedback",
+  aiFeedbackRoutes
 );
 
 
