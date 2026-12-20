@@ -1,4 +1,4 @@
-export const errorHandler = (
+const errorHandler = (
   err,
   req,
   res,
@@ -7,9 +7,12 @@ export const errorHandler = (
 
   console.error(err.stack);
 
-  res.status(
-    err.statusCode || 500
-  ).json({
+
+  const statusCode =
+    err.statusCode || 500;
+
+
+  res.status(statusCode).json({
 
     success: false,
 
@@ -20,3 +23,6 @@ export const errorHandler = (
   });
 
 };
+
+
+export default errorHandler;

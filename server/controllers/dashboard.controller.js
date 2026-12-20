@@ -62,16 +62,17 @@ export const getDashboardStats = async (req, res) => {
       ]);
 
     const recentInterviews =
-  await InterviewSession.find({
-    user: userId,
-  })
-    .sort({
-      createdAt: -1,
-    })
-    .limit(5)
-    .select(
-      "category difficulty score status completedAt"
-    );
+      await InterviewSession.find({
+        user: userId,
+      })
+        .sort({
+          createdAt: -1,
+        })
+        .limit(5)
+        .select(
+          "category difficulty score status completedAt"
+        )
+        .lean();
 
 
     const progressTrend =
@@ -84,7 +85,8 @@ export const getDashboardStats = async (req, res) => {
         })
         .select(
         "score createdAt"
-        );
+        )
+        .lean();
 
 
     return res.status(200).json({

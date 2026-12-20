@@ -5,6 +5,7 @@ import User from "../models/user.model.js";
 export const protect = async (req, res, next) => {
 
   try {
+    console.log("Protect middleware reached");
 
     let token;
 
@@ -22,12 +23,15 @@ export const protect = async (req, res, next) => {
 
 
     // Check Cookie
-    if (!token && req.cookies.token) {
+    if (
+      !token &&
+      req.cookies &&
+      req.cookies.token
+    ) {
 
       token = req.cookies.token;
 
     }
-
 
 
     if (!token) {
@@ -37,12 +41,11 @@ export const protect = async (req, res, next) => {
         success: false,
 
         message:
-          "Not authorized, token missing",
+          "Authentication required. Please login.",
 
       });
 
     }
-
 
 
     const decoded =
@@ -52,12 +55,10 @@ export const protect = async (req, res, next) => {
       );
 
 
-
     const user =
       await User.findById(
         decoded.id
       ).select("-password");
-
 
 
     if (!user) {
@@ -67,12 +68,11 @@ export const protect = async (req, res, next) => {
         success: false,
 
         message:
-          "User not found",
+          "User account not found.",
 
       });
 
     }
-
 
 
     req.user = user;
@@ -81,17 +81,50 @@ export const protect = async (req, res, next) => {
     next();
 
 
-
   } catch (error) {
+
+
+    if (
+      error.name === "TokenExpiredError"
+    ) {
+
+      return res.status(401).json({
+
+        success: false,
+
+        message:
+          "Session expired. Please login again.",
+
+      });
+
+    }
+
+
+    if (
+      error.name === "JsonWebTokenError"
+    ) {
+
+      return res.status(401).json({
+
+        success: false,
+
+        message:
+          "Invalid authentication token.",
+
+      });
+
+    }
+
 
     return res.status(401).json({
 
       success: false,
 
       message:
-        "Not authorized, invalid token",
+        "Authentication failed.",
 
     });
+
 
   }
 

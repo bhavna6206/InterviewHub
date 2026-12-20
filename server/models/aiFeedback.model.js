@@ -20,6 +20,21 @@ const aiFeedbackSchema = new mongoose.Schema(
       default: 0,
     },
 
+    accuracyPercentage: {
+      type: Number,
+      default: 0,
+    },
+
+    performance: {
+      type: String,
+      enum: [
+        "Excellent",
+        "Good",
+        "Average",
+        "Needs Improvement",
+      ],
+    },
+
     strengths: [
       {
         type: String,
@@ -42,6 +57,17 @@ const aiFeedbackSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+// Index for fetching feedback by user
+aiFeedbackSchema.index({
+  user: 1,
+});
+
+
+// Index for fetching feedback by interview session
+aiFeedbackSchema.index({
+  interviewSession: 1,
+});
 
 
 const AIFeedback = mongoose.model(

@@ -144,6 +144,7 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
 
   try {
+    console.log("LOGIN CONTROLLER REACHED");
 
     const errors =
       validationResult(req);

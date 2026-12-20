@@ -9,7 +9,8 @@ export const getFeedback = async (req, res) => {
     const feedback = await AIFeedback.findOne({
       interviewSession: req.params.sessionId,
       user: req.user._id,
-    });
+    })
+    .lean();
 
 
     if (!feedback) {

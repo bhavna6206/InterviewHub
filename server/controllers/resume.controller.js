@@ -1,6 +1,8 @@
 import fs from "fs";
 import User from "../models/user.model.js";
-
+import {
+  extractResumeText,
+} from "../services/pdf.service.js";
 
 
 // Upload Resume
@@ -42,6 +44,15 @@ export const uploadResume = async (req, res) => {
     user.resume = req.file.path;
 
 
+    const resumeText =
+      await extractResumeText(
+        req.file.path
+      );
+
+
+    user.resumeText = resumeText;
+
+
     await user.save();
 
 
@@ -52,6 +63,8 @@ export const uploadResume = async (req, res) => {
       message: "Resume uploaded successfully",
 
       resume: user.resume,
+      resumeTextLength:
+      user.resumeText.length,
 
     });
 

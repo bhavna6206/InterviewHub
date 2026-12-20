@@ -1,5 +1,6 @@
 import express from "express";
 import { body } from "express-validator";
+import { rateLimit } from "express-rate-limit";
 
 import {
   registerUser,
@@ -13,12 +14,33 @@ import { protect } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
+const authLimiter = rateLimit({
+
+  windowMs:
+    15 * 60 * 1000,
+
+  max:
+    10,
+
+  message: {
+
+    success: false,
+
+    message:
+      "Too many authentication attempts. Please try again later."
+
+  },
+
+});
+
 
 
 // Register
 router.post(
 
   "/register",
+
+  authLimiter,
 
   [
 
@@ -57,6 +79,8 @@ router.post(
 router.post(
 
   "/login",
+
+  authLimiter,
 
   [
 

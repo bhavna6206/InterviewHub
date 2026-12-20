@@ -158,6 +158,11 @@ const userSchema = new mongoose.Schema(
 
     },
 
+    resumeText: {
+      type: String,
+      default: "",
+    },
+
 
     profileCompletion: {
 
